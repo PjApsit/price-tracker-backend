@@ -47,11 +47,15 @@ def get_history(product_name: str):
     Used for price history chart on the frontend.
     """
     try:
+        from datetime import datetime, timedelta
+        cutoff = (datetime.utcnow() - timedelta(days=7)).isoformat()
+
         response = (
             supabase.table(TABLE)
             .select("product_name, price, source, rating, searched_at")
-            .ilike("product_name", f"%{product_name}%")  # case-insensitive search
-            .order("searched_at", desc=False)             # oldest first for chart
+            .ilike("product_name", f"%{product_name}%")
+            .gte("searched_at", cutoff)        # ← only records newer than cutoff
+            .order("searched_at", desc=False)
             .limit(100)
             .execute()
         )
