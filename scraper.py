@@ -55,7 +55,7 @@ def get_page(page_number):
         books.append({
             "title": title,
             "price": price,
-            "price_display": f"£{price:.2f}",
+            "price_display": f"₹{price:.2f}",
             "rating": rating,
             "availability": availability,
             "source": SOURCE_NAME,
